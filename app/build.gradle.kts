@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId = "com.commit451.firestoreadapter.sample"
-        // appcompat 1.8 requires API 23; the library still supports API 23.
-        minSdk = 23
+        // appcompat 1.8 requires API 23; the library still supports API 24.
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
