@@ -1,5 +1,5 @@
 plugins {
-    id("com.android.application")
+    alias(libs.plugins.android.application)
 }
 
 android {
@@ -32,10 +32,10 @@ android {
 }
 
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.recyclerview:recyclerview:1.4.0")
-    implementation("androidx.cardview:cardview:1.0.0")
-    implementation("com.google.android.material:material:1.14.0")
-    implementation("com.google.firebase:firebase-firestore:27.2.0")
+    implementation(libs.appcompat)
+    implementation(libs.recyclerview)
+    implementation(libs.cardview)
+    implementation(libs.material)
+    implementation(libs.firebase.firestore)
     implementation(project(":firestoreadapter"))
 }
