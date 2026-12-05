@@ -1,8 +1,19 @@
 # FirestoreAdapter
 
-[![Build Status](https://travis-ci.org/Commit451/FirestoreAdapter.svg?branch=master)](https://travis-ci.org/Commit451/FirestoreAdapter) [![](https://jitpack.io/v/Commit451/FirestoreAdapter.svg)](https://jitpack.io/#Commit451/FirestoreAdapter)
-
 RecyclerView Adapter for Firebase Firestore
+
+[![Build](https://github.com/Commit451/FirestoreAdapter/actions/workflows/ci.yml/badge.svg)](https://github.com/Commit451/FirestoreAdapter/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/com.commit451/firestoreadapter.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.commit451/firestoreadapter)
+
+## Dependency
+
+Add `mavenCentral()` to your dependency repositories, then use the latest published version:
+
+```kotlin
+dependencies {
+    implementation("com.commit451:firestoreadapter:1.0.1")
+}
+```
 
 ## Usage
 Start by subclassing FirestoreAdapter:
