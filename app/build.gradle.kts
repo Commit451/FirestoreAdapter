@@ -4,13 +4,17 @@ plugins {
 
 android {
     namespace = "com.commit451.firestoreadapter.sample"
-    compileSdk = 37
+    compileSdk {
+        version = release(libs.versions.androidCompileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.commit451.firestoreadapter.sample"
-        // appcompat 1.8 requires API 23; the library still supports API 24.
-        minSdk = 24
-        targetSdk = 37
+        // Firestore requires API 24 in both the sample and the library.
+        minSdk = libs.versions.androidMinSdk.get().toInt()
+        targetSdk = libs.versions.androidTargetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
     }
@@ -28,6 +32,12 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
