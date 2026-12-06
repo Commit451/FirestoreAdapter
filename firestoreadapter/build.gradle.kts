@@ -13,10 +13,14 @@ version = providers.gradleProperty("VERSION_NAME").get()
 
 android {
     namespace = "com.commit451.firestoreadapter"
-    compileSdk = 37
+    compileSdk {
+        version = release(libs.versions.androidCompileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.androidCompileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
-        minSdk = 24
+        minSdk = libs.versions.androidMinSdk.get().toInt()
     }
 
     compileOptions {
@@ -26,6 +30,12 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
